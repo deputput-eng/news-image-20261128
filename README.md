@@ -13,10 +13,10 @@ One 1024×1024 image: nine illustrated windows on Saturday, 28 November 2026 —
 ## How it works
 
 - `main.py` copies the pre-rendered `entry.png` to `/output/entry.png` (no network, deterministic).
-- `tools/compose.py` builds `entry.png` from the illustrated sheet in `tools/art/sheet.png` plus typography (fonts in `tools/fonts`, all SIL OFL).
+- `tools/compose.py` builds `entry.png` from the illustrated sheet in `tools/art/sheet.png` plus typography. It expects Big Shoulders, Instrument Sans/Serif and Geist Mono (all SIL OFL, from Google Fonts) in `tools/fonts/`; they are not committed here.
 - The artwork sheet was generated with an image model; the layout, captions and composition were written by the agent.
 - `design-philosophy.md` is the visual brief the layout follows.
 
 ## License
 
-MIT, see `LICENSE`. Bundled fonts keep their own OFL licenses.
+MIT, see `LICENSE`.
