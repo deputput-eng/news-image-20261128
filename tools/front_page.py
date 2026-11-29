@@ -77,7 +77,7 @@ d.text((M, 18), "THE WORLD ON ONE PAGE", font=mono_b(11), fill=AMBER, anchor="lm
 d.text((W - M, 18), "37 STORIES  ·  6 CONTINENTS  ·  ALL FIRST REPORTED SAT 28 NOV 2026", font=mono_b(11), fill=AMBER, anchor="rm")
 d.line([(M, 29), (W - M, 29)], fill=LINE)
 d.text((W // 2, 71), "Saturday, 28 November 2026", font=serif(52), fill=CREAM, anchor="ms")
-d.text((W // 2, 94), "Taiwan votes  ·  a school blast in Kunar  ·  a new government in Victoria  ·  a drone war that does not pause",
+d.text((W // 2, 94), "KMT holds Taipei  ·  Coalition takes Victoria  ·  a school blast in Kunar  ·  Russia claims 1,246 drones downed",
        font=serif_i(15), fill=MUTED, anchor="ms")
 
 # ------------------------------------------------------------------ numbers strip
@@ -100,12 +100,12 @@ d.line([(M, ny1 + 2), (W - M, ny1 + 2)], fill=LINE)
 
 # ------------------------------------------------------------------ illustrated stories
 G = 7
-def panel(cell, box, n, region, head, detail, kind, src, size="L", fx=0.5, fy=0.5):
+def panel(cell, box, n, region, head, detail, kind, src, size="L", fx=0.5, fy=0.5, why=""):
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     tile = cover(cell, w, h, fx, fy)
     shade = Image.new("L", (1, h))
-    start = {"L": 0.40, "M": 0.30, "S": 0.22}[size]
+    start = {"L": 0.26, "M": 0.30, "S": 0.10}[size]
     for y in range(h):
         t = max(0.0, (y / h - start) / (1 - start))
         shade.putpixel((0, y), int(240 * min(1, t * 1.25) ** 1.2))
@@ -118,8 +118,9 @@ def panel(cell, box, n, region, head, detail, kind, src, size="L", fx=0.5, fy=0.
     hf, df = {"L": (sans_b(21), sans(12)), "M": (sans_b(16), sans(11)), "S": (sans_b(13), None)}[size]
     pad = 10
     if size == "S":
-        td.text((pad, h - 26), fit(td, head, hf, w - 2 * pad), font=hf, fill="white", anchor="ls")
-        tag_chip(td, pad, h - 12, kind, src)
+        td.text((pad, h - 40), fit(td, head, hf, w - 2 * pad), font=hf, fill="white", anchor="ls")
+        td.text((pad, h - 25), fit(td, detail, sans(10), w - 2 * pad), font=sans(10), fill=(214, 219, 230), anchor="ls")
+        tag_chip(td, pad, h - 11, kind, src)
     else:
         lines = [head] if td.textlength(head, font=hf) <= w - 2 * pad else None
         if lines is None:  # wrap headline to two lines
@@ -131,6 +132,11 @@ def panel(cell, box, n, region, head, detail, kind, src, size="L", fx=0.5, fy=0.
         base = h - 30 - (df.size + 4)
         for j, ln in enumerate(reversed(lines)):
             td.text((pad, base - j * lh), ln, font=hf, fill="white", anchor="ls")
+        if why:
+            wy = base - len(lines) * lh - 2
+            td.text((pad, wy), "WHY IT MATTERS", font=mono_b(9), fill=AMBER, anchor="ls")
+            wx = pad + td.textlength("WHY IT MATTERS", font=mono_b(9)) + 6
+            td.text((wx, wy), fit(td, why, sans(11), w - pad - wx), font=sans(11), fill=(232, 226, 210), anchor="ls")
         td.text((pad, h - 28), fit(td, detail, df, w - 2 * pad), font=df, fill=(214, 219, 230), anchor="ls")
         tag_chip(td, pad, h - 13, kind, src)
     mask = Image.new("L", (w, h), 0)
@@ -142,17 +148,17 @@ def row(y0, y1, n):
     return [(round(M + i * (w + G)), y0, round(M + i * (w + G) + w), y1) for i in range(n)]
 
 ra, rb, rc = row(150, 360, 3), row(367, 503, 4), row(510, 600, 4)
-panel(A[5], ra[0], 1, "TAIWAN · ELECTION", "KMT holds Taipei as Taiwan votes", "Mayor Chiang Wan-an re-elected; 22 localities voted", "C", "AP · Reuters", fx=0.35)
-panel(A[1], ra[1], 2, "AFGHANISTAN · DISASTER", "Blast beside Kunar school kills students", "At least 7 dead, ~100 hurt; officials blame a depot", "C", "Reuters · AJ · BBC")
-panel(B[0], ra[2], 3, "AUSTRALIA · ELECTION", "Coalition wins Victoria, ends 12 years of Labor", "Coalition on 88 seats (45 needed); counting continues", "C", "ABC", fx=0.5)
+panel(A[5], ra[0], 1, "TAIWAN · ELECTION", "KMT holds Taipei as Taiwan votes", "Mayor Chiang Wan-an re-elected; 22 localities voted", "C", "AP · Reuters", fx=0.35, why="Beijing rejected claims it meddled in the vote")
+panel(A[1], ra[1], 2, "AFGHANISTAN · DISASTER", "Blast beside Kunar school kills students", "At least 7 dead, ~100 hurt (tolls vary by source)", "C", "Reuters · AJ · BBC", why="Officials blame a depot by the school")
+panel(B[0], ra[2], 3, "AUSTRALIA · ELECTION", "Coalition wins Victoria, ends 12 years of Labor", "Coalition on 88 seats (45 needed); counting continues", "C", "ABC", fx=0.5, why="Labor had held the state since 2014")
 panel(A[3], rb[0], 4, "STRAIT OF HORMUZ", "Tanker ablaze after mine strike", "Iran's account; not independently verified", "CL", "Al Jazeera", "M")
 panel(A[2], rb[1], 5, "GAZA · WAR", "Strike kills two MSF staff", "Israel says the pair were Hamas members", "C", "MSF · BBC", "M", fx=0.65)
 panel(A[4], rb[2], 6, "RUSSIA · UKRAINE", "Russia claims 1,246 drones downed", "Kyiv reports its first laser kill of a jet drone", "CL", "Euronews", "M", fx=0.7)
 panel(B[1], rb[3], 7, "ARGENTINA · UK", "Tribunal rejects bid to halt Falklands oil", "18–3 vote; Buenos Aires vows to keep fighting", "C", "BBC · AP", "M")
-panel(B[2], rc[0], 8, "MYANMAR", "Airstrike on wedding kills 21+", "", "CL", "rights group via AJ", "S")
-panel(B[3], rc[1], 9, "ALBANIA", "Thousands rally against Rama", "", "C", "Reuters · Euronews", "S")
-panel(B[4], rc[2], 10, "USA · CALIFORNIA", "M5.0 quake shakes SoCal coast", "", "C", "USGS", "S")
-panel(B[5], rc[3], 11, "USA · NEW YORK", "Macy's 100th parade marches", "", "C", "Guardian · AP", "S")
+panel(B[2], rc[0], 8, "MYANMAR", "Airstrike on wedding kills 21+", "Rights group: army hit a wedding venue", "CL", "rights group via AJ", "S")
+panel(B[3], rc[1], 9, "ALBANIA", "Thousands rally against Rama", "Clashes with police on Independence Day", "C", "Reuters · Euronews", "S")
+panel(B[4], rc[2], 10, "USA · CALIFORNIA", "M5.0 quake shakes SoCal coast", "Offshore; USGS preliminary, aftershocks", "C", "USGS", "S")
+panel(B[5], rc[3], 11, "USA · NEW YORK", "Macy's 100th parade marches", "Storm-delayed from Thanksgiving Day", "C", "Guardian · AP", "S")
 
 # ------------------------------------------------------------------ lower section
 LY0, LY1 = 610, 992
@@ -160,7 +166,7 @@ left_w = 382
 d.rounded_rectangle([M, LY0, M + left_w, LY1], radius=8, fill=PANEL)
 
 # --- dot-matrix map (equirectangular, lat 75N..58S) with pins
-mx0, my0, mw, mh = M + 10, LY0 + 26, left_w - 20, 168
+mx0, my0, mw, mh = M + 10, LY0 + 26, left_w - 20, 150
 LAT0, LAT1, LON0, LON1 = 75, -58, -170, 190
 d.text((mx0, LY0 + 14), "WHERE IT HAPPENED", font=mono_b(10), fill=AMBER, anchor="lm")
 d.text((M + left_w - 10, LY0 + 14), "numbered pins = stories 1–11", font=mono(9), fill=MUTED, anchor="rm")
@@ -192,16 +198,35 @@ for n, (la, lo) in pins.items():
     d.text((x + dx, y + dy), str(n), font=mono_b(9), fill=INK, anchor="mm")
 d.text((mx0, my0 + mh + 10), "small dots = stories 12–37", font=mono(9), fill=MUTED, anchor="lm")
 
+# --- stories by region (all 37)
+regions = [("EUR", 13, (96, 160, 255)), ("MIDEAST", 8, (255, 168, 56)), ("N.AM", 6, (64, 196, 120)),
+           ("ASIA", 4, (236, 92, 120)), ("AFR", 2, (200, 140, 255)), ("LATAM", 2, (255, 214, 90)),
+           ("OCE", 1, (80, 210, 220)), ("GLOBAL", 1, (170, 176, 196))]
+assert sum(r[1] for r in regions) == 37
+ry = my0 + mh + 26
+d.text((mx0, ry), "37 STORIES BY REGION", font=mono_b(10), fill=AMBER, anchor="lm")
+bx, bw = mx0, mw
+for name, cnt, col in regions:
+    sw = bw * cnt / 37
+    d.rectangle([bx, ry + 9, bx + sw - 1, ry + 21], fill=col)
+    if sw > 14: d.text((bx + sw / 2, ry + 15), str(cnt), font=mono_b(9), fill=INK, anchor="mm")
+    bx += sw
+lx = mx0
+for name, cnt, col in regions:
+    t = f"{name} {cnt}"
+    d.ellipse([lx, ry + 29, lx + 6, ry + 35], fill=col)
+    d.text((lx + 9, ry + 32), t, font=mono(8), fill=MUTED, anchor="lm")
+    lx += d.textlength(t, font=mono(8)) + 15
+
 # --- where reports disagree
-by = my0 + mh + 24
+by = my0 + mh + 70
 d.line([(M + 10, by), (M + left_w - 10, by)], fill=LINE)
 d.text((M + 10, by + 13), "WHERE REPORTS DISAGREE", font=mono_b(10), fill=AMBER, anchor="lm")
 disputes = [("Kunar dead", "6 (AJ, early)  ·  7 (Reuters)  ·  10 (AJ, BBC, UPI)"),
             ("Kunar injured", "99 (Reuters)  ·  100+ (BBC)  ·  110 (AJ, UPI)"),
             ("Hormuz tanker", "Iran's navy (AJ) or the IRGC (others)"),
             ("Taiwan result", "KMT keeps Taipei; DPP has best showing in a decade"),
-            ("Peru floods", "34 dead (AJ)  ·  no toll given (Euronews)"),
-            ("USAF breach", "unconfirmed (CBS)  ·  'secured' (Euronews)")]
+            ("Peru floods", "34 dead (AJ)  ·  no toll given (Euronews)")]
 for j, (k, v) in enumerate(disputes):
     yy = by + 32 + j * 17
     d.text((M + 10, yy), k, font=sans_b(11), fill=CREAM, anchor="lm")
